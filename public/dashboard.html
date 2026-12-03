@@ -11,7 +11,6 @@
     <script src="./js/sinais.js"></script>
     <script src="./js/ofensiva.js"></script>
 
-    <!-- Chart.js: biblioteca dos gráficos (versão fixa, para não mudar sozinha) -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
 
     <link rel="stylesheet" href="./css/estilo.css">
@@ -50,7 +49,6 @@
         </div>
     </div>
 
-    <!-- Faixa marinho com os 4 números do usuário -->
     <div class="resumo">
         <div class="container">
             <div>
@@ -82,7 +80,6 @@
         </div>
     </div>
 
-    <!-- Aparece quando a pessoa ainda não fez nenhum quiz -->
     <div class="secao" id="div_sem_tentativas" style="display: none">
         <div class="container">
             <div class="vazio">
@@ -97,7 +94,6 @@
         </div>
     </div>
 
-    <!-- Gráficos (aparecem quando existe pelo menos uma tentativa) -->
     <div class="secao" id="div_graficos" style="display: none">
         <div class="container">
             <h2>Seus gráficos</h2>
@@ -139,7 +135,6 @@
 </html>
 
 <script>
-    // 1. Só quem fez login vê a dashboard (os dados são do usuário logado)
     var nomeUsuario = sessionStorage.NOME_USUARIO;
     var idUsuario = sessionStorage.ID_USUARIO;
 
@@ -151,7 +146,6 @@
         carregarTentativas();
     }
 
-    // 2. Busca todas as tentativas do usuário (a mesma rota da Home)
     function carregarTentativas() {
         fetch(`/tentativas/usuario/${idUsuario}`)
             .then(function (resposta) {
@@ -175,12 +169,10 @@
             });
     }
 
-    // 3. Calcula e mostra os 4 números do topo
     function mostrarKpis(tentativas) {
-        // Média de acertos: soma dos acertos ÷ soma das perguntas × 100
         var somaAcertos = 0;
         var somaPerguntas = 0;
-        var temas = [];   // temas diferentes que a pessoa já praticou (sem repetir)
+        var temas = [];
 
         for (var i = 0; i < tentativas.length; i++) {
             somaAcertos += tentativas[i].acertos;
@@ -195,8 +187,6 @@
         kpi_media.innerHTML = `${media.toFixed(0)}%`;
         small_media.innerHTML = `${somaAcertos} de ${somaPerguntas} perguntas`;
 
-        // Evolução: variação percentual da primeira para a última tentativa
-        //   variação = (última − primeira) ÷ primeira × 100
         if (tentativas.length >= 2) {
             var primeira = tentativas[0].acertos;
             var ultima = tentativas[tentativas.length - 1].acertos;
@@ -211,12 +201,10 @@
                 var variacao = (diferenca / primeira) * 100;
                 kpi_evolucao.innerHTML = `${sinal}${variacao.toFixed(0)}%`;
             } else {
-                // Não dá para dividir por zero: mostra só a diferença em acertos
                 kpi_evolucao.innerHTML = `${sinal}${diferenca}`;
             }
             small_evolucao.innerHTML = `de ${primeira} para ${ultima} acertos (${sinal}${diferenca}) da 1ª para a última tentativa`;
 
-            // Melhorou: número verde. Piorou: número vermelho
             if (diferenca < 0) {
                 kpi_evolucao.className = "desce";
             } else {
@@ -224,7 +212,6 @@
             }
         }
 
-        // Ofensiva: mesma conta da Home (js/ofensiva.js)
         var ofensiva = contarOfensiva(tentativas);
         if (ofensiva.dias == 1) {
             kpi_ofensiva.innerHTML = "1 dia";
@@ -232,7 +219,6 @@
             kpi_ofensiva.innerHTML = `${ofensiva.dias} dias`;
         }
 
-        // Quizzes feitos e em quantos temas diferentes
         kpi_quizzes.innerHTML = tentativas.length;
         if (temas.length == 1) {
             small_quizzes.innerHTML = "em 1 tema";
@@ -241,16 +227,14 @@
         }
     }
 
-    // Configurações que valem para todos os gráficos
     Chart.defaults.font.family = "Nunito, 'Segoe UI', Arial, sans-serif";
     Chart.defaults.color = "#4C567A";
     Chart.defaults.plugins.legend.display = false;
     Chart.defaults.maintainAspectRatio = false;
 
-    // 4. Gráfico de linha: acertos de cada tentativa, da primeira para a última
     function desenharEvolucao(tentativas) {
-        var rotulos = [];   // eixo X: 1ª, 2ª, 3ª...
-        var acertos = [];   // eixo Y: acertos de cada tentativa
+        var rotulos = [];
+        var acertos = [];
 
         for (var i = 0; i < tentativas.length; i++) {
             rotulos.push(`${i + 1}ª`);
@@ -281,7 +265,6 @@
         });
     }
 
-    // 5. Gráfico de barras: média de acertos em cada tema (rota /media-por-tema)
     function carregarMediaPorTema() {
         fetch(`/tentativas/usuario/${idUsuario}/media-por-tema`)
             .then(function (resposta) {
@@ -290,13 +273,12 @@
                     var medias = [];
 
                     for (var i = 0; i < linhas.length; i++) {
-                        // Troca a chave do banco ("numeros") pelo nome bonito ("Números") do js/sinais.js
                         var nomeTema = linhas[i].tema;
                         if (temas[linhas[i].tema] != undefined) {
                             nomeTema = temas[linhas[i].tema].titulo;
                         }
                         rotulos.push(nomeTema);
-                        medias.push(Number(linhas[i].media));   // o banco devolve como texto
+                        medias.push(Number(linhas[i].media));
                     }
 
                     new Chart(canvas_temas, {
@@ -324,7 +306,6 @@
             });
     }
 
-    // 6. Lista dos 5 sinais mais errados, com a foto e uma barra proporcional (rota /mais-errados)
     function carregarMaisErrados() {
         fetch(`/tentativas/usuario/${idUsuario}/mais-errados`)
             .then(function (resposta) {
@@ -334,13 +315,11 @@
                         return;
                     }
 
-                    // O primeiro da lista é o que tem mais erros: ele ocupa 100% da barra.
-                    // Os outros usam regra de três: erros ÷ maior × 100
                     var maior = linhas[0].erros;
                     var html = "";
 
                     for (var i = 0; i < linhas.length; i++) {
-                        var sinal = buscarSinal(linhas[i].sinal);   // função do js/sinais.js
+                        var sinal = buscarSinal(linhas[i].sinal);
                         var midia = "";
                         if (sinal != null) {
                             midia = htmlDoSinal(sinal);
@@ -363,7 +342,6 @@
             });
     }
 
-    // Apaga os dados do login e volta para a Home como visitante
     function sair() {
         sessionStorage.clear();
         window.location = "index.html";

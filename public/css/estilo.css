@@ -1,18 +1,16 @@
-/* Fonte Nunito, a mesma da identidade visual do Sinalize */
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
 
-/* Cores e tamanhos usados em todo o site */
 :root {
-  --marinho: #01062B;       /* fundo da logo: header, banner e rodapé */
-  --azul: #1D5BF0;          /* cor de destaque: botões e títulos */
-  --azul-claro: #8FB4FF;    /* destaque sobre o fundo marinho */
-  --gelo: #F3F6FD;          /* fundo das seções claras */
+  --marinho: #01062B;
+  --azul: #1D5BF0;
+  --azul-claro: #8FB4FF;
+  --gelo: #F3F6FD;
   --branco: #FFFFFF;
-  --texto: #131A3A;         /* texto sobre fundo claro */
-  --laranja: #FF8A2A;       /* chama da ofensiva */
-  --amarelo: #FFD166;       /* miolo da chama */
+  --texto: #131A3A;
+  --laranja: #FF8A2A;
+  --amarelo: #FFD166;
 
-  --tamanho-header: 80px;    /* altura mínima do cabeçalho */
+  --tamanho-header: 80px;
 }
 
 body {
@@ -22,15 +20,11 @@ body {
   background-color: var(--gelo);
   color: var(--texto);
 
-  /* A página ocupa no mínimo a altura da tela, com as faixas uma embaixo da outra.
-     Junto com o margin-top: auto do .footer, isso prende o rodapé no fim da tela
-     mesmo quando a página tem pouco conteúdo (login e cadastro). */
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-/* Centraliza o conteúdo de cada faixa da página */
 .container {
   display: flex;
   width: 80%;
@@ -38,14 +32,11 @@ body {
   margin: auto;
 }
 
-/* HEADER */
-
 .header {
   min-height: var(--tamanho-header);
   background-color: var(--marinho);
 }
 
-/* flex-wrap: em tela pequena o menu desce para a linha de baixo */
 .header .container {
   justify-content: space-between;
   align-items: center;
@@ -59,7 +50,6 @@ body {
   color: var(--branco);
 }
 
-/* Logo (mão fazendo o S) + nome do site */
 .marca {
   display: flex;
   align-items: center;
@@ -96,12 +86,10 @@ body {
   color: var(--azul-claro);
 }
 
-/* Página em que o usuário está */
 .agora a {
   color: var(--azul-claro);
 }
 
-/* Link "Cadastro" em formato de botão */
 .navbar .botao-menu {
   background-color: var(--azul);
   padding: 6px 18px;
@@ -113,7 +101,6 @@ body {
   background-color: #3A73FF;
 }
 
-/* Menu logado: bolinha com a inicial + "Olá, nome" */
 .usuario {
   display: flex;
   align-items: center;
@@ -132,7 +119,6 @@ body {
   justify-content: center;
 }
 
-/* Botão "Sair" só com a borda */
 .navbar .sair {
   border: 2px solid var(--azul-claro);
   padding: 4px 16px;
@@ -144,14 +130,11 @@ body {
   background-color: #0B1650;
 }
 
-/* BANNER */
-
 .banner {
   background-color: var(--marinho);
   color: var(--branco);
 }
 
-/* Texto à esquerda e imagem à direita; no celular a imagem desce */
 .banner .container {
   align-items: center;
   flex-wrap: wrap;
@@ -183,7 +166,6 @@ body {
   line-height: 1.2;
 }
 
-/* As palavras "mãos" e "olhos" em destaque */
 .banner-texto h1 span {
   color: var(--azul-claro);
 }
@@ -202,8 +184,6 @@ body {
 .banner-imagem img {
   width: 100%;
 }
-
-/* OFENSIVA (dias seguidos fazendo quiz) */
 
 .ofensiva {
   flex: 0 1 320px;
@@ -236,7 +216,6 @@ body {
   fill: var(--amarelo);
 }
 
-/* Sem ofensiva: a chama fica apagada (cinza) */
 .ofensiva.apagada .chama path {
   fill: #3A4683;
 }
@@ -257,7 +236,6 @@ body {
   font-weight: 700;
 }
 
-/* Os 7 dias da semana lado a lado */
 .semana {
   display: flex;
   justify-content: space-between;
@@ -281,7 +259,6 @@ body {
   border: 2px solid #3A4683;
 }
 
-/* Dia com quiz feito: bolinha laranja */
 .dia.feito .bolinha {
   background-color: var(--laranja);
   border-color: var(--laranja);
@@ -305,8 +282,6 @@ body {
   color: var(--amarelo);
 }
 
-/* BOTÕES */
-
 .botoes {
   display: flex;
   flex-wrap: wrap;
@@ -321,7 +296,6 @@ body {
   text-decoration: none;
 }
 
-/* Botão preenchido de azul */
 .botao-cheio {
   background-color: var(--azul);
   color: var(--branco);
@@ -332,7 +306,6 @@ body {
   border-color: #3A73FF;
 }
 
-/* Botão só com a borda */
 .botao-vazado {
   color: var(--branco);
   border-color: var(--azul-claro);
@@ -341,8 +314,6 @@ body {
 .botao-vazado:hover {
   background-color: #0B1650;
 }
-
-/* SEÇÕES CLARAS (usadas nas partes da Home abaixo do banner) */
 
 .secao .container {
   flex-direction: column;
@@ -361,8 +332,6 @@ body {
   color: var(--marinho);
 }
 
-/* MINHA HISTÓRIA */
-
 .historia-texto {
   display: flex;
   flex-direction: column;
@@ -376,7 +345,6 @@ body {
   margin: 0;
 }
 
-/* Texto à esquerda e as fotos com meus pais à direita */
 .historia {
   display: grid;
   grid-template-columns: 1fr 320px;
@@ -409,7 +377,6 @@ body {
   text-align: center;
 }
 
-/* No celular: texto em cima e as duas fotos lado a lado embaixo */
 @media (max-width: 760px) {
   .historia {
     grid-template-columns: 1fr;
@@ -425,7 +392,6 @@ body {
   }
 }
 
-/* Caixa que explica o que é CODA, com uma faixa azul à esquerda */
 .coda {
   border-left: 4px solid var(--azul);
   background-color: var(--gelo);
@@ -436,15 +402,12 @@ body {
   color: var(--marinho);
 }
 
-/* O QUE É LIBRAS */
-
 .subtitulo {
   margin: 0;
   color: #4C567A;
   font-size: 17px;
 }
 
-/* Três caixas lado a lado; no celular ficam uma embaixo da outra */
 .boxes {
   display: flex;
   flex-wrap: wrap;
@@ -471,16 +434,12 @@ body {
   line-height: 1.6;
 }
 
-/* ESCOLHA UM TEMA (Home logada) */
-
-/* Três cartões por linha; no celular viram um embaixo do outro */
 .grade-temas {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 
-/* Cada cartão: foto à esquerda, nome à direita e os botões embaixo */
 .tema {
   background-color: var(--branco);
   border: 2px solid var(--azul);
@@ -500,7 +459,6 @@ body {
   border-radius: 12px;
 }
 
-/* Quadrado tracejado no lugar da foto dos temas que ainda não foram gravados */
 .tema-vazio {
   background-color: var(--gelo);
   border: 2px dashed #D5DDF2;
@@ -564,7 +522,6 @@ body {
   border-color: #3A73FF;
 }
 
-/* Temas "Em breve": borda cinza e um pouco apagados */
 .tema.em-breve {
   border: 1px solid #D5DDF2;
   opacity: 0.75;
@@ -576,14 +533,11 @@ body {
   }
 }
 
-/* SEU PROGRESSO (Home logada) */
-
 #div_com_tentativas {
   flex-direction: column;
   gap: 16px;
 }
 
-/* Três quadros: última tentativa, melhor resultado e evolução */
 .numeros {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -613,7 +567,6 @@ body {
   line-height: 1.1;
 }
 
-/* Evolução positiva fica verde */
 .numero strong.sobe {
   color: #12805C;
 }
@@ -623,7 +576,6 @@ body {
   color: #4C567A;
 }
 
-/* Barra de porcentagem: a largura da parte azul é definida no JavaScript */
 .barrinha {
   height: 8px;
   background-color: var(--gelo);
@@ -680,14 +632,12 @@ body {
 .letra-errada .sinal-faltando {
   width: 64px;
   height: 76px;
-  /* contain: mostra a foto inteira dentro do quadro, sem cortar a mão */
   object-fit: contain;
   background-color: #F1F1F3;
   border-radius: 10px;
   border: 2px solid #C62E3B;
 }
 
-/* Quadro tracejado do primeiro acesso */
 .vazio {
   border: 2px dashed #D5DDF2;
   border-radius: 16px;
@@ -712,7 +662,6 @@ body {
   color: #4C567A;
 }
 
-/* Botão branco com borda azul (sobre fundo claro) */
 .botao-claro {
   color: var(--azul);
   background-color: var(--branco);
@@ -727,8 +676,6 @@ body {
     grid-template-columns: 1fr;
   }
 }
-
-/* PÁGINA DO QUIZ */
 
 .pagina-quiz .container {
   flex-direction: column;
@@ -753,7 +700,6 @@ body {
   font-weight: 700;
 }
 
-/* Escolha de tema dentro do quiz: 3 por linha; no celular, 1 por linha */
 .escolher-tema {
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
@@ -790,7 +736,6 @@ body {
   }
 }
 
-/* Os dois modos lado a lado; no celular um embaixo do outro */
 .modos-quiz {
   display: flex;
   flex-wrap: wrap;
@@ -835,7 +780,6 @@ body {
   border-radius: 999px;
 }
 
-/* Cartão branco onde aparecem as perguntas e o resultado */
 .cartao-quiz {
   background-color: var(--branco);
   border: 1px solid #D5DDF2;
@@ -845,9 +789,6 @@ body {
   gap: 20px;
 }
 
-/* PERGUNTAS DO QUIZ */
-
-/* "Pergunta 3 de 10", barra e placar na mesma linha */
 .progresso-quiz {
   display: flex;
   align-items: center;
@@ -872,7 +813,6 @@ body {
   color: var(--marinho);
 }
 
-/* Foto ou vídeo do sinal no modo "Qual é a letra?" */
 .sinal-grande {
   align-self: center;
 }
@@ -882,14 +822,12 @@ body {
 .sinal-grande .sinal-faltando {
   width: 240px;
   height: 280px;
-  /* contain: mostra a foto inteira dentro do quadro, sem cortar a mão */
   object-fit: contain;
   background-color: #F1F1F3;
   border-radius: 16px;
   border: 2px solid #D5DDF2;
 }
 
-/* Letra grande no modo "Qual é o sinal?" */
 .letra-grande {
   align-self: center;
   width: 160px;
@@ -904,7 +842,6 @@ body {
   justify-content: center;
 }
 
-/* As 4 opções lado a lado; no celular ficam 2 por linha */
 .opcoes {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -940,13 +877,11 @@ body {
   width: 100%;
   max-width: 140px;
   height: 160px;
-  /* contain: mostra a foto inteira dentro do quadro, sem cortar a mão */
   object-fit: contain;
   background-color: #F1F1F3;
   border-radius: 10px;
 }
 
-/* Depois de responder: verde na certa, vermelho na errada */
 .opcao.certa {
   border-color: #12805C;
   background-color: #E6F6EF;
@@ -987,7 +922,6 @@ body {
   cursor: pointer;
 }
 
-/* Palavras ("Bom dia", "Prazer em conhecer") usam fonte menor que letras e números */
 .opcao.palavra {
   font-size: 18px;
 }
@@ -1001,7 +935,6 @@ body {
   text-align: center;
 }
 
-/* Quadro que aparece no lugar de um vídeo que ainda não foi gravado */
 .sinal-faltando {
   display: flex;
   flex-direction: column;
@@ -1029,8 +962,6 @@ body {
   }
 }
 
-/* RESULTADO DO QUIZ */
-
 .resultado-topo {
   display: flex;
   flex-wrap: wrap;
@@ -1038,7 +969,6 @@ body {
   gap: 24px;
 }
 
-/* Círculo com a porcentagem de acertos */
 .nota {
   width: 140px;
   height: 140px;
@@ -1077,7 +1007,6 @@ body {
   color: #4C567A;
 }
 
-/* Aviso de que o resultado foi (ou não) salvo no banco */
 .salvo {
   margin: 0;
   border-radius: 12px;
@@ -1110,8 +1039,6 @@ body {
   cursor: pointer;
 }
 
-/* APRENDA: título à esquerda e "Todos os temas" à direita */
-
 .topo-aprenda {
   display: flex;
   flex-wrap: wrap;
@@ -1130,8 +1057,6 @@ body {
   text-decoration: underline;
 }
 
-/* APRENDA: grade de sinais.
-   auto-fill coloca quantos cartões couberem na linha (no mínimo 130px cada) */
 .grade-sinais {
   grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   gap: 14px;
@@ -1168,7 +1093,6 @@ body {
   line-height: 1.2;
 }
 
-/* Etiqueta azul dos sinais com movimento (gravados em vídeo) */
 .movimento {
   font-size: 11px;
   font-weight: 800;
@@ -1189,8 +1113,6 @@ body {
     grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
   }
 }
-
-/* APRENDA: barra do modo treino */
 
 .ferramentas {
   flex-wrap: wrap;
@@ -1234,8 +1156,6 @@ body {
   color: var(--branco);
 }
 
-/* Modo treino: o nome fica "apagado" (cor transparente sobre um fundo cinza)
-   até o cartão receber a classe "revelado" */
 .treino .nome-sinal {
   color: transparent;
   background-color: var(--gelo);
@@ -1248,9 +1168,6 @@ body {
   background-color: transparent;
 }
 
-/* APRENDA: sinal ampliado */
-
-/* position: fixed + inset: 0 cobre a tela inteira, por cima da página */
 .fundo-ampliado {
   position: fixed;
   inset: 0;
@@ -1317,7 +1234,6 @@ body {
   text-align: center;
 }
 
-/* Dica com uma faixa azul à esquerda (igual à caixa do CODA na Home) */
 .dica {
   margin: 0;
   background-color: var(--gelo);
@@ -1357,8 +1273,6 @@ body {
   cursor: default;
 }
 
-/* DASHBOARD: faixa marinho com os números do usuário */
-
 .resumo {
   background-color: var(--marinho);
   color: var(--branco);
@@ -1381,7 +1295,6 @@ body {
   color: #D6DEF8;
 }
 
-/* Quatro quadros lado a lado; no celular, dois por linha */
 .kpis {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1415,7 +1328,6 @@ body {
   color: #B9C4EC;
 }
 
-/* Evolução positiva em verde, negativa em vermelho; ofensiva em laranja */
 .kpi .sobe {
   color: #6FE0B0;
 }
@@ -1428,9 +1340,6 @@ body {
   color: var(--laranja);
 }
 
-/* DASHBOARD: gráficos */
-
-/* Dois cartões por linha; o de evolução ocupa a linha inteira */
 .graficos {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1464,13 +1373,11 @@ body {
   color: #4C567A;
 }
 
-/* O Chart.js ocupa a altura desta caixa */
 .area-grafico {
   position: relative;
   height: 260px;
 }
 
-/* Lista dos sinais mais errados: foto, letra, barra e número de erros */
 .erros-lista {
   display: flex;
   flex-direction: column;
@@ -1544,8 +1451,6 @@ body {
   }
 }
 
-/* SINALIZE LETRA POR LETRA (datilologia) */
-
 .datilologia {
   display: flex;
   flex-wrap: wrap;
@@ -1564,7 +1469,6 @@ body {
 .letra video {
   width: 100px;
   height: 120px;
-  /* contain: mostra a foto inteira dentro do quadro, sem cortar a mão */
   object-fit: contain;
   background-color: #F1F1F3;
   border-radius: 12px;
@@ -1576,8 +1480,6 @@ body {
   font-weight: 800;
   color: var(--marinho);
 }
-
-/* FAIXA DO QUIZ */
 
 .quiz {
   background-color: var(--azul);
@@ -1603,7 +1505,6 @@ body {
   color: #E3EBFF;
 }
 
-/* Botão branco sobre a faixa azul */
 .quiz .botao-redondo {
   background-color: var(--branco);
   color: var(--marinho);
@@ -1614,15 +1515,12 @@ body {
   background-color: var(--gelo);
 }
 
-/* CADASTRO E LOGIN (as duas páginas usam o mesmo layout) */
-
 .cadastro .container {
   flex-wrap: wrap;
   gap: 32px;
   padding: 48px 0;
 }
 
-/* Painel marinho à esquerda */
 .convite {
   flex: 1 1 320px;
   background-color: var(--marinho);
@@ -1670,7 +1568,6 @@ body {
   gap: 12px;
 }
 
-/* Bolinha azul com o número do passo */
 .vantagens .numero {
   flex: 0 0 30px;
   height: 30px;
@@ -1697,7 +1594,6 @@ body {
   align-self: flex-end;
 }
 
-/* Cartão branco com o formulário */
 .cartao {
   flex: 1 1 420px;
   background-color: var(--branco);
@@ -1721,7 +1617,6 @@ body {
   color: #4C567A;
 }
 
-/* Senha e confirmar senha lado a lado */
 .linha-campos {
   display: flex;
   flex-wrap: wrap;
@@ -1769,7 +1664,6 @@ body {
   color: #C62E3B;
 }
 
-/* Caixa de resposta: escondida até o usuário clicar em "Criar minha conta" */
 .resultado {
   display: none;
   border-radius: 10px;
@@ -1804,10 +1698,8 @@ body {
   font-weight: 700;
 }
 
-/* FOOTER */
-
 .footer {
-  margin-top: auto; /* empurra o rodapé para o fim da tela */
+  margin-top: auto;
   background-color: var(--marinho);
   color: #B9C4EC;
   font-size: 15px;

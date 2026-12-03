@@ -1,7 +1,3 @@
-// Vetores com todos os sinais do Sinalize, um por tema.
-// São usados na Home (letras para revisar), no quiz e no Aprenda.
-// tipo "foto" vira <img> na página; tipo "video" vira <video> (sinais com movimento).
-// Para trocar um vídeo por foto, mude o "arquivo" para .png e o "tipo" para "foto".
 
 var alfabeto = [
     { nome: "A", arquivo: "assets/sinais/alfabeto/A.png", tipo: "foto" },
@@ -104,9 +100,6 @@ var sentimentos = [
     { nome: "Preocupado", arquivo: "assets/sinais/sentimentos/preocupado.mp4", tipo: "video" }
 ];
 
-// Informações de cada tema: o nome que aparece na tela, o vetor de sinais
-// e como chamar cada item ("letra" no alfabeto, "número" nos números, "sinal" no resto).
-// A chave (alfabeto, numeros...) é o valor que vai no endereço: quiz.html?tema=numeros
 var temas = {
     alfabeto: { titulo: "Alfabeto", sinais: alfabeto, item: "letra", itens: "letras" },
     numeros: { titulo: "Números", sinais: numeros, item: "número", itens: "números" },
@@ -116,7 +109,6 @@ var temas = {
     sentimentos: { titulo: "Sentimentos", sinais: sentimentos, item: "sinal", itens: "sinais" }
 };
 
-// Procura um sinal pelo nome (ex.: "N" ou "Bom dia") em todos os temas e devolve o objeto dele
 function buscarSinal(nome) {
     var listaDeTemas = [alfabeto, numeros, cumprimentos, familia, cores, sentimentos];
 
@@ -131,10 +123,6 @@ function buscarSinal(nome) {
     return null;
 }
 
-// Monta o HTML da foto ou do vídeo de um sinal.
-// Se o arquivo ainda não foi gravado (não existe na pasta), o onerror troca a mídia
-// por um quadro "vídeo em breve", para a página não ficar com um buraco.
-// O quadro não mostra o nome do sinal, senão entregaria a resposta no quiz.
 function htmlDoSinal(sinal) {
     var seFaltar = `this.outerHTML = '<div class=&quot;sinal-faltando&quot;>Vídeo<small>em breve</small></div>'`;
 

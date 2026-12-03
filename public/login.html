@@ -8,7 +8,6 @@
 
     <title>Sinalize | Login</title>
 
-
     <link rel="stylesheet" href="./css/estilo.css">
     <link rel="icon" href="./assets/imgs/sinalize-mao.png">
     <link rel="preconnect" href="https://fonts.gstatic.com">
@@ -38,7 +37,6 @@
         </div>
     </div>
 
-    <!-- Usa o mesmo layout do cadastro: painel marinho + cartão branco -->
     <div class="cadastro">
         <div class="container">
 
@@ -88,16 +86,13 @@
 
 <script>
     function entrar() {
-        // 1. Pega o que foi digitado
         var emailVar = ipt_email.value.trim();
         var senhaVar = ipt_senha.value;
 
-        // 2. Limpa as mensagens da tentativa anterior
         erro_email.innerHTML = "";
         erro_senha.innerHTML = "";
         div_resultado.style.display = "none";
 
-        // 3. Valida os campos antes de chamar a API
         var valido = true;
 
         if (emailVar.indexOf("@") < 1) {
@@ -114,7 +109,6 @@
             return false;
         }
 
-        // 4. Envia para a API (routes/usuarios.js -> usuarioController.autenticar -> usuarioModel)
         fetch("/usuarios/autenticar", {
             method: "POST",
             headers: {
@@ -130,21 +124,17 @@
                 resposta.json().then(function (json) {
                     console.log(json);
 
-                    // 5. Guarda os dados do usuário na sessão do navegador
-                    //    (o quiz e o dashboard usam o ID_USUARIO para salvar e buscar as tentativas)
                     sessionStorage.ID_USUARIO = json.id;
                     sessionStorage.NOME_USUARIO = json.nome;
                     sessionStorage.EMAIL_USUARIO = json.email;
 
                     mostrarResultado("Olá, " + json.nome + "! Entrando...", "certo");
 
-                    // Enquanto o quiz não existe, volta para a Home. Depois: window.location = "quiz.html";
                     setTimeout(function () {
                         window.location = "index.html";
                     }, 1500);
                 });
             } else {
-                // 403 = e-mail ou senha errados (resposta do usuarioController)
                 mostrarResultado("E-mail ou senha incorretos.", "erro");
             }
 
@@ -156,7 +146,6 @@
         return false;
     }
 
-    // Mostra a caixa verde (certo) ou vermelha (erro) acima do botão
     function mostrarResultado(mensagem, tipo) {
         div_resultado.innerHTML = mensagem;
         div_resultado.className = "resultado " + tipo;

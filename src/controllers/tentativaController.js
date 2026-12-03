@@ -5,7 +5,6 @@ function listarPorUsuario(req, res) {
 
     tentativaModel.listarPorUsuario(idUsuario)
         .then(function (resultado) {
-            // Mesmo sem tentativas, devolve a lista vazia: a Home mostra o "primeiro acesso"
             res.status(200).json(resultado);
         })
         .catch(function (erro) {
@@ -35,7 +34,7 @@ function registrar(req, res) {
     var modo = req.body.modoServer;
     var acertos = req.body.acertosServer;
     var total = req.body.totalServer;
-    var respostas = req.body.respostasServer;   // vetor: [{ sinal: "A", acertou: true }, ...]
+    var respostas = req.body.respostasServer;
 
     if (idUsuario == undefined) {
         res.status(400).send("O id do usuário está undefined!");
@@ -46,12 +45,10 @@ function registrar(req, res) {
     } else if (respostas == undefined || respostas.length == 0) {
         res.status(400).send("As respostas estão vazias!");
     } else {
-        // 1º grava a tentativa; o banco devolve o id que ela recebeu (insertId)
         tentativaModel.registrarTentativa(idUsuario, tema, modo, acertos, total)
             .then(function (resultadoTentativa) {
                 var idTentativa = resultadoTentativa.insertId;
 
-                // 2º grava as respostas ligadas a essa tentativa
                 return tentativaModel.registrarRespostas(idTentativa, respostas);
             })
             .then(function () {

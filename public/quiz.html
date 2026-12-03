@@ -54,10 +54,8 @@
                 <p id="p_subtitulo"></p>
             </div>
 
-            <!-- Tela 0: escolha do tema (quando o quiz abre sem ?tema= no endereço) -->
             <div class="escolher-tema" id="div_temas" style="display: none"></div>
 
-            <!-- Tela 1: escolha do modo -->
             <div id="div_modos">
                 <div class="modos-quiz">
                     <button class="modo-quiz" onclick="escolherModo('sinal')">
@@ -73,7 +71,6 @@
                 </div>
             </div>
 
-            <!-- Tela 2: as perguntas (preenchida pelo JavaScript) -->
             <div class="cartao-quiz" id="div_jogo" style="display: none"></div>
 
         </div>
@@ -89,7 +86,6 @@
 </html>
 
 <script>
-    // 1. Só quem fez login pode fazer o quiz (a tentativa é salva no nome do usuário)
     var nomeUsuario = sessionStorage.NOME_USUARIO;
 
     if (nomeUsuario == undefined) {
@@ -99,17 +95,13 @@
         span_inicial.innerHTML = nomeUsuario[0].toUpperCase();
     }
 
-    // 2. Lê o tema que veio no endereço: quiz.html?tema=alfabeto
     var parametros = new URLSearchParams(window.location.search);
     var tema = parametros.get("tema");
 
-    // 3. Busca as informações do tema no objeto "temas" do js/sinais.js
-    //    (título, vetor de sinais e como chamar os itens: "letras", "números" ou "sinais")
     var dadosTema = temas[tema];
     var sinaisDoTema = [];
     var TOTAL_PERGUNTAS = 10;
 
-    // Nome do modo "sinal" de acordo com o tema: letra, número ou significado
     var nomeModoSinal = "O que significa?";
     if (tema == "alfabeto") {
         nomeModoSinal = "Qual é a letra?";
@@ -118,13 +110,10 @@
     }
 
     if (dadosTema == undefined) {
-        // Sem tema no endereço (ex.: clicou em "Quiz" no menu) ou tema que não existe:
-        // mostra os temas para a pessoa escolher
         mostrarEscolhaDeTema();
     } else {
         sinaisDoTema = dadosTema.sinais;
 
-        // Temas com menos de 10 sinais fazem uma pergunta por sinal
         if (sinaisDoTema.length < TOTAL_PERGUNTAS) {
             TOTAL_PERGUNTAS = sinaisDoTema.length;
         }
@@ -136,8 +125,6 @@
         mostrarSubtituloInicial();
     }
 
-    // Monta um botão para cada tema do objeto "temas" (js/sinais.js).
-    // Cada botão abre o quiz com o tema no endereço: quiz.html?tema=numeros
     function mostrarEscolhaDeTema() {
         h2_titulo.innerHTML = "Quiz";
         p_subtitulo.innerHTML = "Escolha o tema que você quer praticar:";
@@ -159,15 +146,14 @@
         p_subtitulo.innerHTML = `${TOTAL_PERGUNTAS} perguntas sorteadas entre ${sinaisDoTema.length} ${dadosTema.itens}. Escolha o modo:`;
     }
 
-    var modo = "";          // "sinal" = vê o sinal e escolhe o significado | "invertido" = vê o significado e escolhe o sinal
-    var perguntas = [];     // os 10 sinais sorteados
-    var atual = 0;          // posição da pergunta atual no vetor de perguntas
+    var modo = "";
+    var perguntas = [];
+    var atual = 0;
     var acertos = 0;
-    var respostas = [];     // cada resposta: { sinal: "A", acertou: true }
-    var opcoesAtuais = [];  // as 4 opções da pergunta atual
-    var respondeu = false;  // impede responder duas vezes a mesma pergunta
+    var respostas = [];
+    var opcoesAtuais = [];
+    var respondeu = false;
 
-    // 4. Guarda o modo escolhido, troca a tela de modos pela de perguntas e começa o quiz
     function escolherModo(modoEscolhido) {
         modo = modoEscolhido;
 
@@ -190,11 +176,9 @@
         mostrarPergunta();
     }
 
-    // 5. Sorteia sinais do tema sem repetir
     function sortearPerguntas(quantidade) {
         var sorteadas = [];
         while (sorteadas.length < quantidade) {
-            // Math.random() dá um número entre 0 e 1; vezes o tamanho do vetor vira uma posição
             var posicao = Math.floor(Math.random() * sinaisDoTema.length);
             if (sorteadas.indexOf(sinaisDoTema[posicao]) == -1) {
                 sorteadas.push(sinaisDoTema[posicao]);
@@ -203,7 +187,6 @@
         return sorteadas;
     }
 
-    // 6. Monta as 4 opções: a certa + 3 sorteadas diferentes dela, depois embaralha
     function montarOpcoes(certa) {
         var opcoes = [certa];
         while (opcoes.length < 4) {
@@ -213,7 +196,6 @@
             }
         }
 
-        // Embaralha: troca cada posição com outra sorteada, para a certa não ficar sempre em 1º
         for (var i = 0; i < opcoes.length; i++) {
             var j = Math.floor(Math.random() * opcoes.length);
             var guardada = opcoes[i];
@@ -223,7 +205,6 @@
         return opcoes;
     }
 
-    // 7. Mostra a pergunta atual: barra de progresso, o que perguntar e as 4 opções
     function mostrarPergunta() {
         respondeu = false;
         var certa = perguntas[atual];
@@ -242,7 +223,6 @@
             html += `<p class="pergunta">${nomeModoSinal}</p>
                      <div class="sinal-grande">${htmlDoSinal(certa)}</div>`;
         } else {
-            // Palavras compridas ("Bom dia") usam uma fonte menor que letras e números
             var classeGrande = "letra-grande";
             if (certa.nome.length > 2) {
                 classeGrande = "letra-grande palavra";
@@ -253,14 +233,13 @@
 
         html += `<div class="opcoes">`;
         for (var i = 0; i < opcoesAtuais.length; i++) {
-            // No modo "sinal" a opção é o significado; no modo "invertido" é a foto/vídeo
             var conteudo = opcoesAtuais[i].nome;
             if (modo == "invertido") {
                 conteudo = htmlDoSinal(opcoesAtuais[i]);
             }
             var classeOpcao = "opcao";
             if (modo == "sinal" && opcoesAtuais[i].nome.length > 2) {
-                classeOpcao = "opcao palavra";   // fonte menor para palavras
+                classeOpcao = "opcao palavra";
             }
             html += `<button class="${classeOpcao}" id="opcao_${i}" onclick="responder(${i})">${conteudo}</button>`;
         }
@@ -271,7 +250,6 @@
         div_jogo.innerHTML = html;
     }
 
-    // 8. Confere a resposta, pinta as opções e guarda o resultado da pergunta
     function responder(indice) {
         if (respondeu) {
             return;
@@ -287,7 +265,6 @@
         }
         respostas.push({ sinal: certa.nome, acertou: acertou });
 
-        // Verde na opção certa; vermelho na escolhida, se estiver errada
         for (var i = 0; i < opcoesAtuais.length; i++) {
             var botao = document.getElementById(`opcao_${i}`);
             botao.disabled = true;
@@ -311,7 +288,6 @@
         div_acoes.innerHTML = `<button class="botao-redondo botao-cheio" onclick="proxima()">${textoBotao}</button>`;
     }
 
-    // 9. Vai para a próxima pergunta ou, depois da última, para o resultado
     function proxima() {
         atual++;
         if (atual < TOTAL_PERGUNTAS) {
@@ -321,11 +297,9 @@
         }
     }
 
-    // 10. Tela de resultado: porcentagem, mensagem, sinais para revisar e o que fazer depois
     function mostrarResultado() {
         var porcentagem = (acertos / TOTAL_PERGUNTAS) * 100;
 
-        // Mensagem de acordo com a faixa de acertos
         var mensagem = "";
         if (porcentagem == 100) {
             mensagem = `Perfeito! Você acertou todos os ${dadosTema.itens} desta rodada.`;
@@ -337,11 +311,10 @@
             mensagem = `Todo mundo começa assim. Veja os ${dadosTema.itens} abaixo e tente outra rodada.`;
         }
 
-        // Percorre as respostas e monta a foto de cada sinal errado
         var htmlErros = "";
         for (var i = 0; i < respostas.length; i++) {
             if (respostas[i].acertou == false) {
-                var sinal = buscarSinal(respostas[i].sinal);   // função do js/sinais.js
+                var sinal = buscarSinal(respostas[i].sinal);
                 htmlErros += `<div class="letra-errada">${htmlDoSinal(sinal)}<span>${sinal.nome}</span></div>`;
             }
         }
@@ -377,7 +350,6 @@
         salvarTentativa();
     }
 
-    // 11. Envia a rodada para a API (routes/tentativas.js -> tentativaController -> tentativaModel)
     function salvarTentativa() {
         fetch("/tentativas/registrar", {
             method: "POST",
@@ -406,14 +378,12 @@
         });
     }
 
-    // Volta para a tela de escolha do modo
     function trocarModo() {
         div_jogo.style.display = "none";
         div_modos.style.display = "block";
         mostrarSubtituloInicial();
     }
 
-    // Apaga os dados do login e volta para a Home como visitante
     function sair() {
         sessionStorage.clear();
         window.location = "index.html";

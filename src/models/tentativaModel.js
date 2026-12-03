@@ -1,7 +1,5 @@
 var database = require("../database/config");
 
-// Todas as tentativas do usuário, da mais antiga para a mais nova.
-// "dia" vem pronto no formato 2026-11-23 para o JavaScript calcular a ofensiva.
 function listarPorUsuario(idUsuario) {
     var instrucaoSql = `
         SELECT id, tema, modo, acertos, total_perguntas,
@@ -14,8 +12,6 @@ function listarPorUsuario(idUsuario) {
     return database.executar(instrucaoSql);
 }
 
-// Os sinais errados (acertou = 0) na tentativa mais recente do usuário.
-// A subconsulta acha o id da última tentativa (o maior id daquele usuário).
 function listarErrosUltima(idUsuario) {
     var instrucaoSql = `
         SELECT sinal
@@ -27,7 +23,6 @@ function listarErrosUltima(idUsuario) {
     return database.executar(instrucaoSql);
 }
 
-// Grava uma rodada do quiz. A data_hora é preenchida pelo banco (DEFAULT CURRENT_TIMESTAMP).
 function registrarTentativa(idUsuario, tema, modo, acertos, total) {
     var instrucaoSql = `
         INSERT INTO tentativa (fk_usuario, tema, modo, acertos, total_perguntas)
@@ -37,8 +32,6 @@ function registrarTentativa(idUsuario, tema, modo, acertos, total) {
     return database.executar(instrucaoSql);
 }
 
-// Grava todas as respostas da tentativa em um único INSERT.
-// O for monta uma linha de VALUES para cada resposta: (idTentativa, 'A', 1), (idTentativa, 'N', 0)...
 function registrarRespostas(idTentativa, respostas) {
     var valores = [];
     for (var i = 0; i < respostas.length; i++) {
@@ -57,8 +50,6 @@ function registrarRespostas(idTentativa, respostas) {
     return database.executar(instrucaoSql);
 }
 
-// Média de acertos (em %) do usuário em cada tema.
-// AVG faz a média das tentativas e GROUP BY separa uma linha por tema.
 function mediaPorTema(idUsuario) {
     var instrucaoSql = `
         SELECT tema,
@@ -71,9 +62,6 @@ function mediaPorTema(idUsuario) {
     return database.executar(instrucaoSql);
 }
 
-// Os 5 sinais que o usuário mais errou.
-// A tabela resposta não guarda o usuário, então o JOIN busca a tentativa de cada resposta
-// para filtrar pelo fk_usuario. COUNT conta os erros de cada sinal.
 function sinaisMaisErrados(idUsuario) {
     var instrucaoSql = `
         SELECT r.sinal, COUNT(*) AS erros

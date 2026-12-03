@@ -23,8 +23,6 @@
 
 O **Sinalize** é um site sobre a **Libras (Língua Brasileira de Sinais)** e sobre a minha história como **CODA** (*Child of Deaf Adults*), filho ouvinte de pais surdos. Foi desenvolvido como **Projeto Individual** na **SPTech — São Paulo Tech School**.
 
-> ✍️ **Escreva aqui sua história:** como a Libras faz parte da sua vida, o que é crescer entre o mundo surdo e o ouvinte, e o que você quer que quem visita o site entenda.
-
 ---
 
 ## 🧩 Funcionalidades

@@ -8,7 +8,6 @@
 
   <title>Sinalize | Cadastro</title>
 
-
   <link rel="stylesheet" href="./css/estilo.css" />
   <link rel="icon" href="./assets/imgs/sinalize-mao.png" />
   <link rel="preconnect" href="https://fonts.gstatic.com" />
@@ -41,7 +40,6 @@
   <div class="cadastro">
     <div class="container">
 
-      <!-- Painel marinho: o que a pessoa ganha criando a conta -->
       <div class="convite">
         <p class="chamada">Crie sua conta</p>
         <h2>Comece a aprender <span>Libras</span> hoje.</h2>
@@ -60,7 +58,6 @@
         <img class="convite-mao" src="assets/imgs/sinalize-mao.png" alt="">
       </div>
 
-      <!-- Formulário -->
       <div class="cartao">
         <div>
           <h2>Cadastro</h2>
@@ -113,20 +110,17 @@
 
 <script>
   function cadastrar() {
-    // 1. Pega o que foi digitado em cada campo
     var nomeVar = ipt_nome.value.trim();
     var emailVar = ipt_email.value.trim();
     var senhaVar = ipt_senha.value;
     var confirmarVar = ipt_confirmar.value;
 
-    // 2. Limpa as mensagens de erro da tentativa anterior
     erro_nome.innerHTML = "";
     erro_email.innerHTML = "";
     erro_senha.innerHTML = "";
     erro_confirmar.innerHTML = "";
     div_resultado.style.display = "none";
 
-    // 3. Valida cada campo. Se algum estiver errado, "valido" vira false
     var valido = true;
 
     if (nomeVar.length < 3) {
@@ -134,7 +128,6 @@
       valido = false;
     }
 
-    // O e-mail precisa ter um @ (que não seja o primeiro caractere) e um ponto depois dele
     var posicaoArroba = emailVar.indexOf("@");
     var posicaoPonto = emailVar.indexOf(".", posicaoArroba);
     if (posicaoArroba < 1 || posicaoPonto == -1) {
@@ -142,7 +135,6 @@
       valido = false;
     }
 
-    // A senha passa pela função validarSenha(), que devolve o que está faltando
     var faltando = validarSenha(senhaVar);
     if (faltando.length > 0) {
       erro_senha.innerHTML = "A senha precisa ter: " + faltando.join(", ") + ".";
@@ -159,7 +151,6 @@
       return false;
     }
 
-    // 4. Tudo certo: envia para a API (routes/usuarios.js -> usuarioController -> usuarioModel)
     fetch("/usuarios/cadastrar", {
       method: "POST",
       headers: {
@@ -192,8 +183,6 @@
     return false;
   }
 
-  // Confere a senha letra por letra e devolve um vetor com as regras que faltam.
-  // Se o vetor voltar vazio, a senha é forte.
   function validarSenha(senha) {
     var temMaiuscula = false;
     var temMinuscula = false;
@@ -203,7 +192,6 @@
 
     var numeros = "0123456789";
 
-    // Passa por cada caractere da senha
     for (var i = 0; i < senha.length; i++) {
       var caractere = senha[i];
 
@@ -216,12 +204,10 @@
       } else if (caractere >= "a" && caractere <= "z") {
         temMinuscula = true;
       } else {
-        // Não é número, nem letra, nem espaço: é um caractere especial (!, @, #, $...)
         temEspecial = true;
       }
     }
 
-    // Monta a lista do que está faltando
     var faltando = [];
 
     if (senha.length < 8 || senha.length > 20) {
@@ -246,7 +232,6 @@
     return faltando;
   }
 
-  // Mostra a caixa verde (certo) ou vermelha (erro) acima do botão
   function mostrarResultado(mensagem, tipo) {
     div_resultado.innerHTML = mensagem;
     div_resultado.className = "resultado " + tipo;

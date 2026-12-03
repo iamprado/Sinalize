@@ -58,22 +58,18 @@
                 <a class="voltar-temas" id="a_voltar" href="aprenda.html" style="display: none">‹ Todos os temas</a>
             </div>
 
-            <!-- Escolha do tema (quando a página abre sem ?tema= no endereço) -->
             <div class="escolher-tema" id="div_temas" style="display: none"></div>
 
-            <!-- Barra com a explicação e o botão do modo treino -->
             <div class="ferramentas" id="div_ferramentas" style="display: none">
                 <p id="p_instrucao"><b>Clique em um sinal</b> para ver grande, com dica.</p>
                 <button class="botao-treino" id="btn_treino" onclick="alternarTreino()">Esconder os nomes</button>
             </div>
 
-            <!-- Grade com um cartão para cada sinal do tema (preenchida pelo JavaScript) -->
             <div class="grade-sinais" id="div_grade" style="display: none"></div>
 
         </div>
     </div>
 
-    <!-- Faixa do fim: leva para o quiz do mesmo tema -->
     <div class="quiz" id="div_faixa_quiz" style="display: none">
         <div class="container">
             <div>
@@ -90,7 +86,6 @@
         </div>
     </div>
 
-    <!-- Sinal ampliado: fundo escuro por cima da página. Clicar fora da caixa também fecha -->
     <div class="fundo-ampliado" id="div_ampliado" style="display: none" onclick="if (event.target == this) fecharSinal()">
         <div class="caixa-ampliada" role="dialog" aria-modal="true" aria-labelledby="h2_nome">
             <div class="ampliado-topo">
@@ -111,7 +106,6 @@
 </html>
 
 <script>
-    // 1. Só quem fez login pode estudar (igual ao quiz e à dashboard)
     var nomeUsuario = sessionStorage.NOME_USUARIO;
 
     if (nomeUsuario == undefined) {
@@ -121,13 +115,11 @@
         span_inicial.innerHTML = nomeUsuario[0].toUpperCase();
     }
 
-    // 2. Lê o tema que veio no endereço: aprenda.html?tema=alfabeto
     var parametros = new URLSearchParams(window.location.search);
     var tema = parametros.get("tema");
-    var dadosTema = temas[tema];   // objeto "temas" do js/sinais.js
+    var dadosTema = temas[tema];
 
     if (dadosTema == undefined) {
-        // Sem tema (ou tema que não existe): mostra os temas para escolher
         mostrarEscolhaDeTema();
     } else {
         h2_titulo.innerHTML = dadosTema.titulo;
@@ -135,25 +127,21 @@
         a_voltar.style.display = "inline";
         montarGrade();
 
-        // Faixa do fim com o link para o quiz do mesmo tema
         h2_faixa.innerHTML = `Quer fazer o quiz de ${dadosTema.titulo} agora?`;
         a_fazer_quiz.href = `quiz.html?tema=${tema}`;
         div_faixa_quiz.style.display = "block";
     }
 
-    // 3. Monta um cartão para cada sinal do tema: foto ou vídeo + nome
     function montarGrade() {
         var sinais = dadosTema.sinais;
         var html = "";
 
         for (var i = 0; i < sinais.length; i++) {
-            // Sinais gravados em vídeo têm movimento: ganham uma etiqueta
             var etiqueta = "";
             if (sinais[i].tipo == "video") {
                 etiqueta = `<span class="movimento">com movimento</span>`;
             }
 
-            // O cartão é um botão: ao clicar, abre o sinal (ou revela o nome, no modo treino)
             html += `
                 <button class="cartao-sinal" id="cartao_${i}" onclick="clicarCartao(${i})">
                     ${htmlDoSinal(sinais[i])}
@@ -167,10 +155,8 @@
         div_ferramentas.style.display = "flex";
     }
 
-    // 5. Modo treino: esconde os nomes para a pessoa tentar lembrar.
-    //    O botão liga e desliga a classe "treino" na grade; o CSS faz o resto.
     function alternarTreino() {
-        var ligado = div_grade.classList.toggle("treino");   // toggle devolve true se ligou
+        var ligado = div_grade.classList.toggle("treino");
 
         if (ligado) {
             btn_treino.innerHTML = "Mostrar os nomes";
@@ -182,14 +168,12 @@
             p_instrucao.innerHTML = "<b>Clique em um sinal</b> para ver grande, com dica.";
         }
 
-        // Ao ligar ou desligar, todos os nomes voltam a ficar escondidos
         var cartoes = div_grade.querySelectorAll(".cartao-sinal");
         for (var i = 0; i < cartoes.length; i++) {
             cartoes[i].classList.remove("revelado");
         }
     }
 
-    // No modo treino o clique revela o nome; fora dele, abre o sinal ampliado
     function clicarCartao(posicao) {
         if (div_grade.classList.contains("treino")) {
             document.getElementById(`cartao_${posicao}`).classList.add("revelado");
@@ -198,7 +182,6 @@
         }
     }
 
-    // Monta um botão para cada tema do objeto "temas" (o mesmo usado no quiz)
     function mostrarEscolhaDeTema() {
         h2_titulo.innerHTML = "Aprenda";
         p_subtitulo.innerHTML = "Escolha um tema para estudar os sinais.";
@@ -215,8 +198,6 @@
         div_temas.style.display = "grid";
     }
 
-    // 4. Sinal ampliado: guarda a posição do sinal aberto no vetor.
-    //    "Anterior" e "Próximo" só somam ou subtraem 1 dessa posição.
     var aberto = 0;
 
     function abrirSinal(posicao) {
@@ -228,7 +209,6 @@
         div_midia.innerHTML = htmlDoSinal(sinal);
         h2_nome.innerHTML = sinal.nome;
 
-        // A dica é opcional: só aparece se o sinal tiver o campo "dica" no js/sinais.js
         if (sinal.dica != undefined) {
             p_dica.innerHTML = `<b>Dica:</b> ${sinal.dica}`;
             p_dica.style.display = "block";
@@ -236,7 +216,6 @@
             p_dica.style.display = "none";
         }
 
-        // No primeiro sinal não existe "anterior"; no último não existe "próximo"
         btn_anterior.disabled = aberto == 0;
         btn_proximo.disabled = aberto == sinais.length - 1;
 
@@ -245,10 +224,9 @@
 
     function fecharSinal() {
         div_ampliado.style.display = "none";
-        div_midia.innerHTML = "";   // para o vídeo de tocar
+        div_midia.innerHTML = "";
     }
 
-    // Teclado: Esc fecha, setas passam para o sinal anterior ou próximo
     document.addEventListener("keydown", function (evento) {
         if (div_ampliado.style.display != "flex") {
             return;
@@ -262,7 +240,6 @@
         }
     });
 
-    // Apaga os dados do login e volta para a Home como visitante
     function sair() {
         sessionStorage.clear();
         window.location = "index.html";
