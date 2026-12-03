@@ -61,8 +61,7 @@
             <div class="escolher-tema" id="div_temas" style="display: none"></div>
 
             <div class="ferramentas" id="div_ferramentas" style="display: none">
-                <p id="p_instrucao"><b>Clique em um sinal</b> para ver grande, com dica.</p>
-                <button class="botao-treino" id="btn_treino" onclick="alternarTreino()">Esconder os nomes</button>
+                <p><b>Clique em um sinal</b> para ver maior.</p>
             </div>
 
             <div class="grade-sinais" id="div_grade" style="display: none"></div>
@@ -143,7 +142,7 @@
             }
 
             html += `
-                <button class="cartao-sinal" id="cartao_${i}" onclick="clicarCartao(${i})">
+                <button class="cartao-sinal" onclick="abrirSinal(${i})">
                     ${htmlDoSinal(sinais[i])}
                     <span class="nome-sinal">${sinais[i].nome}</span>
                     ${etiqueta}
@@ -155,32 +154,6 @@
         div_ferramentas.style.display = "flex";
     }
 
-    function alternarTreino() {
-        var ligado = div_grade.classList.toggle("treino");
-
-        if (ligado) {
-            btn_treino.innerHTML = "Mostrar os nomes";
-            btn_treino.classList.add("ativo");
-            p_instrucao.innerHTML = "<b>Modo treino:</b> tente lembrar o significado e clique no cartão para conferir.";
-        } else {
-            btn_treino.innerHTML = "Esconder os nomes";
-            btn_treino.classList.remove("ativo");
-            p_instrucao.innerHTML = "<b>Clique em um sinal</b> para ver grande, com dica.";
-        }
-
-        var cartoes = div_grade.querySelectorAll(".cartao-sinal");
-        for (var i = 0; i < cartoes.length; i++) {
-            cartoes[i].classList.remove("revelado");
-        }
-    }
-
-    function clicarCartao(posicao) {
-        if (div_grade.classList.contains("treino")) {
-            document.getElementById(`cartao_${posicao}`).classList.add("revelado");
-        } else {
-            abrirSinal(posicao);
-        }
-    }
 
     function mostrarEscolhaDeTema() {
         h2_titulo.innerHTML = "Aprenda";

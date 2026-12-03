@@ -28,20 +28,6 @@ var alfabeto = [
     { nome: "Z", arquivo: "assets/sinais/alfabeto/Z.mp4", tipo: "video" }
 ];
 
-var numeros = [
-    { nome: "0", arquivo: "assets/sinais/numeros/0.mp4", tipo: "video" },
-    { nome: "1", arquivo: "assets/sinais/numeros/1.mp4", tipo: "video" },
-    { nome: "2", arquivo: "assets/sinais/numeros/2.mp4", tipo: "video" },
-    { nome: "3", arquivo: "assets/sinais/numeros/3.mp4", tipo: "video" },
-    { nome: "4", arquivo: "assets/sinais/numeros/4.mp4", tipo: "video" },
-    { nome: "5", arquivo: "assets/sinais/numeros/5.mp4", tipo: "video" },
-    { nome: "6", arquivo: "assets/sinais/numeros/6.mp4", tipo: "video" },
-    { nome: "7", arquivo: "assets/sinais/numeros/7.mp4", tipo: "video" },
-    { nome: "8", arquivo: "assets/sinais/numeros/8.mp4", tipo: "video" },
-    { nome: "9", arquivo: "assets/sinais/numeros/9.mp4", tipo: "video" },
-    { nome: "10", arquivo: "assets/sinais/numeros/10.mp4", tipo: "video" }
-];
-
 var cumprimentos = [
     { nome: "Oi", arquivo: "assets/sinais/cumprimentos/oi.mp4", tipo: "video" },
     { nome: "Tchau", arquivo: "assets/sinais/cumprimentos/tchau.mp4", tipo: "video" },
@@ -92,7 +78,6 @@ var sentimentos = [
     { nome: "Bravo", arquivo: "assets/sinais/sentimentos/bravo.mp4", tipo: "video" },
     { nome: "Medo", arquivo: "assets/sinais/sentimentos/medo.mp4", tipo: "video" },
     { nome: "Cansado", arquivo: "assets/sinais/sentimentos/cansado.mp4", tipo: "video" },
-    { nome: "Surpreso", arquivo: "assets/sinais/sentimentos/surpreso.mp4", tipo: "video" },
     { nome: "Amor", arquivo: "assets/sinais/sentimentos/amor.mp4", tipo: "video" },
     { nome: "Saudade", arquivo: "assets/sinais/sentimentos/saudade.mp4", tipo: "video" },
     { nome: "Vergonha", arquivo: "assets/sinais/sentimentos/vergonha.mp4", tipo: "video" },
@@ -100,17 +85,77 @@ var sentimentos = [
     { nome: "Preocupado", arquivo: "assets/sinais/sentimentos/preocupado.mp4", tipo: "video" }
 ];
 
+var tempo = [
+    { nome: "Domingo", arquivo: "assets/sinais/tempo/domingo.mp4", tipo: "video" },
+    { nome: "Segunda", arquivo: "assets/sinais/tempo/segunda.mp4", tipo: "video" },
+    { nome: "Terça", arquivo: "assets/sinais/tempo/terca.mp4", tipo: "video" },
+    { nome: "Quarta", arquivo: "assets/sinais/tempo/quarta.mp4", tipo: "video" },
+    { nome: "Quinta", arquivo: "assets/sinais/tempo/quinta.mp4", tipo: "video" },
+    { nome: "Sexta", arquivo: "assets/sinais/tempo/sexta.mp4", tipo: "video" },
+    { nome: "Sábado", arquivo: "assets/sinais/tempo/sabado.mp4", tipo: "video" },
+    { nome: "Janeiro", arquivo: "assets/sinais/tempo/janeiro.mp4", tipo: "video" },
+    { nome: "Fevereiro", arquivo: "assets/sinais/tempo/fevereiro.mp4", tipo: "video" },
+    { nome: "Março", arquivo: "assets/sinais/tempo/marco.mp4", tipo: "video" },
+    { nome: "Abril", arquivo: "assets/sinais/tempo/abril.mp4", tipo: "video" },
+    { nome: "Maio", arquivo: "assets/sinais/tempo/maio.mp4", tipo: "video" },
+    { nome: "Junho", arquivo: "assets/sinais/tempo/junho.mp4", tipo: "video" },
+    { nome: "Julho", arquivo: "assets/sinais/tempo/julho.mp4", tipo: "video" },
+    { nome: "Agosto", arquivo: "assets/sinais/tempo/agosto.mp4", tipo: "video" },
+    { nome: "Setembro", arquivo: "assets/sinais/tempo/setembro.mp4", tipo: "video" },
+    { nome: "Outubro", arquivo: "assets/sinais/tempo/outubro.mp4", tipo: "video" },
+    { nome: "Novembro", arquivo: "assets/sinais/tempo/novembro.mp4", tipo: "video" },
+    { nome: "Dezembro", arquivo: "assets/sinais/tempo/dezembro.mp4", tipo: "video" }
+];
+
+var alimentos = [
+    { nome: "Maçã", arquivo: "assets/sinais/alimentos/maca.mp4", tipo: "video" },
+    { nome: "Banana", arquivo: "assets/sinais/alimentos/banana.mp4", tipo: "video" },
+    { nome: "Uva", arquivo: "assets/sinais/alimentos/uva.mp4", tipo: "video" },
+    { nome: "Morango", arquivo: "assets/sinais/alimentos/morango.mp4", tipo: "video" },
+    { nome: "Café da manhã", arquivo: "assets/sinais/alimentos/cafe-da-manha.mp4", tipo: "video" },
+    { nome: "Almoço", arquivo: "assets/sinais/alimentos/almoco.mp4", tipo: "video" },
+    { nome: "Jantar", arquivo: "assets/sinais/alimentos/jantar.mp4", tipo: "video" }
+];
+
+var profissoes = [
+    { nome: "Médico", arquivo: "assets/sinais/profissoes/medico.mp4", tipo: "video" },
+    { nome: "Motorista", arquivo: "assets/sinais/profissoes/motorista.mp4", tipo: "video" },
+    { nome: "Policial", arquivo: "assets/sinais/profissoes/policial.mp4", tipo: "video" },
+    { nome: "Intérprete", arquivo: "assets/sinais/profissoes/interprete.mp4", tipo: "video" },
+    { nome: "Cozinheiro", arquivo: "assets/sinais/profissoes/cozinheiro.mp4", tipo: "video" },
+    { nome: "Casa", arquivo: "assets/sinais/profissoes/casa.mp4", tipo: "video" },
+    { nome: "Escola", arquivo: "assets/sinais/profissoes/escola.mp4", tipo: "video" },
+    { nome: "Hospital", arquivo: "assets/sinais/profissoes/hospital.mp4", tipo: "video" },
+    { nome: "Mercado", arquivo: "assets/sinais/profissoes/mercado.mp4", tipo: "video" },
+    { nome: "Banco", arquivo: "assets/sinais/profissoes/banco.mp4", tipo: "video" },
+    { nome: "Igreja", arquivo: "assets/sinais/profissoes/igreja.mp4", tipo: "video" }
+];
+
+var animais = [
+    { nome: "Cachorro", arquivo: "assets/sinais/animais/cachorro.mp4", tipo: "video" },
+    { nome: "Gato", arquivo: "assets/sinais/animais/gato.mp4", tipo: "video" },
+    { nome: "Pássaro", arquivo: "assets/sinais/animais/passaro.mp4", tipo: "video" },
+    { nome: "Peixe", arquivo: "assets/sinais/animais/peixe.mp4", tipo: "video" },
+    { nome: "Cavalo", arquivo: "assets/sinais/animais/cavalo.mp4", tipo: "video" },
+    { nome: "Vaca", arquivo: "assets/sinais/animais/vaca.mp4", tipo: "video" },
+    { nome: "Leão", arquivo: "assets/sinais/animais/leao.mp4", tipo: "video" },
+    { nome: "Macaco", arquivo: "assets/sinais/animais/macaco.mp4", tipo: "video" }
+];
+
 var temas = {
     alfabeto: { titulo: "Alfabeto", sinais: alfabeto, item: "letra", itens: "letras" },
-    numeros: { titulo: "Números", sinais: numeros, item: "número", itens: "números" },
     cumprimentos: { titulo: "Cumprimentos", sinais: cumprimentos, item: "sinal", itens: "sinais" },
     familia: { titulo: "Família", sinais: familia, item: "sinal", itens: "sinais" },
     cores: { titulo: "Cores", sinais: cores, item: "sinal", itens: "sinais" },
-    sentimentos: { titulo: "Sentimentos", sinais: sentimentos, item: "sinal", itens: "sinais" }
+    sentimentos: { titulo: "Sentimentos", sinais: sentimentos, item: "sinal", itens: "sinais" },
+    tempo: { titulo: "Tempo e calendário", sinais: tempo, item: "sinal", itens: "sinais" },
+    alimentos: { titulo: "Alimentos", sinais: alimentos, item: "sinal", itens: "sinais" },
+    profissoes: { titulo: "Profissões e lugares", sinais: profissoes, item: "sinal", itens: "sinais" },
+    animais: { titulo: "Animais", sinais: animais, item: "sinal", itens: "sinais" }
 };
 
 function buscarSinal(nome) {
-    var listaDeTemas = [alfabeto, numeros, cumprimentos, familia, cores, sentimentos];
+    var listaDeTemas = [alfabeto, cumprimentos, familia, cores, sentimentos, tempo, alimentos, profissoes, animais];
 
     for (var t = 0; t < listaDeTemas.length; t++) {
         var sinais = listaDeTemas[t];
