@@ -70,7 +70,7 @@
           <p class="descricao" id="p_boas_vindas">Escolha um tema abaixo para estudar ou para fazer o quiz.</p>
           <div class="botoes">
             <a class="botao-redondo botao-cheio" href="#temas">Fazer o quiz</a>
-            <a class="botao-redondo botao-vazado" href="dashboard.html">Ver meu dashboard</a>
+            <a class="botao-redondo botao-vazado" href="dashboard.html">Ver meu desempenho</a>
           </div>
         </div>
 
@@ -194,7 +194,7 @@
 
           <div class="grade-temas">
             <div class="tema">
-              <img src="assets/sinais/alfabeto/A.png" alt="Sinal da letra A em Libras">
+              <img src="assets/icones/alfabeto.svg" alt="Letra A">
               <div class="tema-texto">
                 <h3>Alfabeto</h3>
                 <p>26 letras, com fotos e vídeos</p>
@@ -206,7 +206,7 @@
             </div>
 
             <div class="tema">
-              <div class="tema-vazio">Oi!</div>
+              <img src="assets/icones/cumprimentos.svg" alt="Duas pessoas se cumprimentando">
               <div class="tema-texto">
                 <h3>Cumprimentos</h3>
                 <p>Oi, bom dia, obrigado...</p>
@@ -217,7 +217,7 @@
               </div>
             </div>
             <div class="tema">
-              <div class="tema-vazio">Mãe</div>
+              <img src="assets/icones/familia.svg" alt="Família">
               <div class="tema-texto">
                 <h3>Família</h3>
                 <p>Mãe, pai, irmão...</p>
@@ -228,7 +228,7 @@
               </div>
             </div>
             <div class="tema">
-              <div class="tema-vazio">Azul</div>
+              <img src="assets/icones/cores.svg" alt="Paleta de cores">
               <div class="tema-texto">
                 <h3>Cores</h3>
                 <p>Vermelho, azul, verde...</p>
@@ -239,7 +239,7 @@
               </div>
             </div>
             <div class="tema">
-              <div class="tema-vazio">Feliz</div>
+              <img src="assets/icones/sentimentos.svg" alt="Coração">
               <div class="tema-texto">
                 <h3>Sentimentos</h3>
                 <p>Feliz, triste, saudade...</p>
@@ -250,7 +250,7 @@
               </div>
             </div>
             <div class="tema">
-              <div class="tema-vazio">Hoje</div>
+              <img src="assets/icones/tempo.svg" alt="Calendário">
               <div class="tema-texto">
                 <h3>Tempo e calendário</h3>
                 <p>Dias da semana e meses</p>
@@ -261,7 +261,7 @@
               </div>
             </div>
             <div class="tema">
-              <div class="tema-vazio">Uva</div>
+              <img src="assets/icones/alimentos.svg" alt="Maçã">
               <div class="tema-texto">
                 <h3>Alimentos</h3>
                 <p>Frutas e refeições</p>
@@ -272,7 +272,7 @@
               </div>
             </div>
             <div class="tema">
-              <div class="tema-vazio">Casa</div>
+              <img src="assets/icones/profissoes.svg" alt="Casa">
               <div class="tema-texto">
                 <h3>Profissões e lugares</h3>
                 <p>Médico, escola, mercado...</p>
@@ -283,7 +283,7 @@
               </div>
             </div>
             <div class="tema">
-              <div class="tema-vazio">Gato</div>
+              <img src="assets/icones/animais.svg" alt="Gato">
               <div class="tema-texto">
                 <h3>Animais</h3>
                 <p>Cachorro, gato, leão...</p>
@@ -292,51 +292,6 @@
                 <a class="botao-tema estudar" href="aprenda.html?tema=animais">Estudar</a>
                 <a class="botao-tema fazer" href="quiz.html?tema=animais">Fazer o quiz</a>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="secao" id="progresso">
-        <div class="container">
-          <h2>Seu progresso</h2>
-
-          <div class="vazio" id="div_sem_tentativas" style="display: none">
-            <div class="vazio-texto">
-              <h3>Você ainda não fez nenhum quiz</h3>
-              <p>Depois da primeira rodada, aparecem aqui o seu resultado, o seu recorde e as letras para revisar.</p>
-            </div>
-            <div class="botoes">
-              <a class="botao-redondo botao-cheio" href="quiz.html?tema=alfabeto">Fazer o primeiro quiz</a>
-              <a class="botao-redondo botao-claro" href="aprenda.html?tema=alfabeto">Estudar o alfabeto</a>
-            </div>
-          </div>
-
-          <div id="div_com_tentativas" style="display: none">
-            <div class="numeros">
-              <div class="numero">
-                <span>Última tentativa</span>
-                <strong id="strong_ultima"></strong>
-                <div class="barrinha"><div id="div_barra_ultima"></div></div>
-                <small id="small_ultima"></small>
-              </div>
-              <div class="numero">
-                <span>Melhor resultado</span>
-                <strong id="strong_melhor"></strong>
-                <div class="barrinha"><div id="div_barra_melhor"></div></div>
-                <small id="small_melhor"></small>
-              </div>
-              <div class="numero">
-                <span>Sua evolução</span>
-                <strong id="strong_evolucao"></strong>
-                <small id="small_evolucao"></small>
-              </div>
-            </div>
-
-            <div class="revisar" id="div_revisar" style="display: none">
-              <p><b>Letras para revisar.</b> Foram as que você errou na última tentativa.
-                <a href="aprenda.html?tema=alfabeto">Revisar no Aprenda</a></p>
-              <div class="letras-erradas" id="div_letras_erradas"></div>
             </div>
           </div>
         </div>
@@ -380,23 +335,18 @@
     div_visitante.style.display = "none";
     div_logado.style.display = "block";
 
-    carregarProgresso();
+    carregarTentativas();
   }
 
-  function carregarProgresso() {
+  function carregarTentativas() {
     fetch(`/tentativas/usuario/${sessionStorage.ID_USUARIO}`)
       .then(function (resposta) {
         resposta.json().then(function (tentativas) {
-          console.log("Tentativas: ", tentativas);
-
           if (tentativas.length == 0) {
-            div_sem_tentativas.style.display = "flex";
             desenharOfensiva(0, false);
           } else {
-            div_com_tentativas.style.display = "flex";
-            mostrarProgresso(tentativas);
             calcularOfensiva(tentativas);
-            carregarLetrasParaRevisar();
+            mostrarBoasVindas(tentativas);
           }
         });
       })
@@ -406,67 +356,19 @@
       });
   }
 
-  function mostrarProgresso(tentativas) {
-    var primeira = tentativas[0];
-    var ultima = tentativas[tentativas.length - 1];
-
+  function mostrarBoasVindas(tentativas) {
     var melhor = tentativas[0];
     for (var i = 0; i < tentativas.length; i++) {
       if (tentativas[i].acertos > melhor.acertos) {
         melhor = tentativas[i];
       }
     }
-
-    var porcentagemUltima = (ultima.acertos / ultima.total_perguntas) * 100;
-    var porcentagemMelhor = (melhor.acertos / melhor.total_perguntas) * 100;
-    var evolucao = ultima.acertos - primeira.acertos;
-
-    strong_ultima.innerHTML = `${ultima.acertos} de ${ultima.total_perguntas}`;
-    div_barra_ultima.style.width = `${porcentagemUltima}%`;
-    small_ultima.innerHTML = `${porcentagemUltima.toFixed(0)}% de acertos · ${ultima.tema}`;
-
-    strong_melhor.innerHTML = `${melhor.acertos} de ${melhor.total_perguntas}`;
-    div_barra_melhor.style.width = `${porcentagemMelhor}%`;
-    small_melhor.innerHTML = `${porcentagemMelhor.toFixed(0)}% de acertos`;
-
-    if (evolucao > 0) {
-      strong_evolucao.innerHTML = `+${evolucao} acertos`;
-      strong_evolucao.className = "sobe";
-    } else {
-      strong_evolucao.innerHTML = `${evolucao} acertos`;
-      strong_evolucao.className = "";
-    }
-    small_evolucao.innerHTML = `da 1ª tentativa (${primeira.acertos}) para a última (${ultima.acertos})`;
-
     p_boas_vindas.innerHTML = `Você já fez ${tentativas.length} tentativa(s). Que tal tentar bater o seu recorde de ${melhor.acertos} acertos?`;
   }
 
   function calcularOfensiva(tentativas) {
     var ofensiva = contarOfensiva(tentativas);
     desenharOfensiva(ofensiva.dias, ofensiva.jogouHoje);
-  }
-
-  function carregarLetrasParaRevisar() {
-    fetch(`/tentativas/usuario/${sessionStorage.ID_USUARIO}/erros`)
-      .then(function (resposta) {
-        resposta.json().then(function (erros) {
-          var html = "";
-          for (var i = 0; i < erros.length; i++) {
-            var sinal = buscarSinal(erros[i].sinal);
-            if (sinal != null) {
-              html += `<div class="letra-errada">${htmlDoSinal(sinal)}<span>${sinal.nome}</span></div>`;
-            }
-          }
-
-          if (html != "") {
-            div_letras_erradas.innerHTML = html;
-            div_revisar.style.display = "flex";
-          }
-        });
-      })
-      .catch(function (erro) {
-        console.log("Erro ao buscar as letras para revisar: ", erro);
-      });
   }
 
   function desenharOfensiva(dias, jogouHoje) {

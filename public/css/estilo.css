@@ -451,23 +451,11 @@ body {
   gap: 12px 14px;
 }
 
-.tema img,
-.tema-vazio {
+.tema img {
   width: 72px;
   height: 84px;
   object-fit: cover;
   border-radius: 12px;
-}
-
-.tema-vazio {
-  background-color: var(--gelo);
-  border: 2px dashed #D5DDF2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 14px;
-  color: #4C567A;
 }
 
 .tema-texto {
@@ -533,17 +521,6 @@ body {
   }
 }
 
-#div_com_tentativas {
-  flex-direction: column;
-  gap: 16px;
-}
-
-.numeros {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
 .numero {
   background-color: var(--branco);
   border: 1px solid #D5DDF2;
@@ -586,31 +563,6 @@ body {
 .barrinha div {
   height: 100%;
   background-color: var(--azul);
-}
-
-.revisar {
-  background-color: var(--branco);
-  border: 1px solid #D5DDF2;
-  border-radius: 16px;
-  padding: 18px 20px;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 20px;
-}
-
-.revisar p {
-  flex: 1 1 240px;
-  margin: 0;
-  color: #4C567A;
-}
-
-.revisar p b {
-  color: var(--marinho);
-}
-
-.revisar a {
-  color: var(--azul);
-  font-weight: 700;
 }
 
 .letras-erradas {
@@ -669,12 +621,6 @@ body {
 
 .botao-claro:hover {
   background-color: var(--gelo);
-}
-
-@media (max-width: 760px) {
-  .numeros {
-    grid-template-columns: 1fr;
-  }
 }
 
 .pagina-quiz .container {
@@ -815,14 +761,28 @@ body {
 
 .sinal-grande {
   align-self: center;
+  width: 100%;
+  text-align: center;
 }
 
 .sinal-grande img,
-.sinal-grande video,
+.sinal-grande video[src*="alfabeto"],
 .sinal-grande .sinal-faltando {
   width: 240px;
+  max-width: 100%;
   height: 280px;
   object-fit: contain;
+  background-color: #F1F1F3;
+  border-radius: 16px;
+  border: 2px solid #D5DDF2;
+}
+
+.sinal-grande video:not([src*="alfabeto"]) {
+  display: block;
+  margin: 0 auto;
+  width: min(100%, calc(min(70vh, 560px) * 9 / 16));
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
   background-color: #F1F1F3;
   border-radius: 16px;
   border: 2px solid #D5DDF2;
@@ -872,12 +832,22 @@ body {
 }
 
 .opcao img,
-.opcao video,
+.opcao video[src*="alfabeto"],
 .opcao .sinal-faltando {
   width: 100%;
   max-width: 140px;
   height: 160px;
   object-fit: contain;
+  background-color: #F1F1F3;
+  border-radius: 10px;
+}
+
+.opcao video:not([src*="alfabeto"]) {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
   background-color: #F1F1F3;
   border-radius: 10px;
 }
@@ -1058,7 +1028,7 @@ body {
 }
 
 .grade-sinais {
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
   gap: 14px;
 }
 
@@ -1083,6 +1053,11 @@ body {
   object-fit: contain;
   background-color: #F1F1F3;
   border-radius: 10px;
+}
+
+.cartao-sinal video:not([src*="alfabeto"]) {
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
 }
 
 .nome-sinal {
@@ -1110,7 +1085,7 @@ body {
 
 @media (max-width: 640px) {
   .grade-sinais {
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   }
 }
 
@@ -1191,6 +1166,15 @@ body {
   object-fit: contain;
   background-color: #F1F1F3;
   border-radius: 14px;
+}
+
+.midia-ampliada video:not([src*="alfabeto"]) {
+  display: block;
+  width: min(100%, calc(min(100vh - 300px, 600px) * 9 / 16));
+  max-height: none;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  margin: 0 auto;
 }
 
 .caixa-ampliada h2 {
