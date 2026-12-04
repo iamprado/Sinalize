@@ -1248,7 +1248,7 @@ body {
 
 .kpis {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
 }
 
@@ -1277,14 +1277,6 @@ body {
 .kpi small {
   font-size: 13px;
   color: #B9C4EC;
-}
-
-.kpi .sobe {
-  color: #6FE0B0;
-}
-
-.kpi .desce {
-  color: #FF8A8F;
 }
 
 .kpi .fogo {

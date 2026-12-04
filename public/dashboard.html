@@ -62,11 +62,6 @@
                     <small id="small_media">&nbsp;</small>
                 </div>
                 <div class="kpi">
-                    <span>Evolução</span>
-                    <strong class="sobe" id="kpi_evolucao">–</strong>
-                    <small id="small_evolucao">aparece a partir da 2ª tentativa</small>
-                </div>
-                <div class="kpi">
                     <span>Ofensiva</span>
                     <strong class="fogo" id="kpi_ofensiva">0 dias</strong>
                     <small>seguidos fazendo quiz</small>
@@ -186,31 +181,6 @@
         var media = (somaAcertos / somaPerguntas) * 100;
         kpi_media.innerHTML = `${media.toFixed(0)}%`;
         small_media.innerHTML = `${somaAcertos} de ${somaPerguntas} perguntas`;
-
-        if (tentativas.length >= 2) {
-            var primeira = tentativas[0].acertos;
-            var ultima = tentativas[tentativas.length - 1].acertos;
-            var diferenca = ultima - primeira;
-
-            var sinal = "";
-            if (diferenca > 0) {
-                sinal = "+";
-            }
-
-            if (primeira > 0) {
-                var variacao = (diferenca / primeira) * 100;
-                kpi_evolucao.innerHTML = `${sinal}${variacao.toFixed(0)}%`;
-            } else {
-                kpi_evolucao.innerHTML = `${sinal}${diferenca}`;
-            }
-            small_evolucao.innerHTML = `de ${primeira} para ${ultima} acertos (${sinal}${diferenca}) da 1ª para a última tentativa`;
-
-            if (diferenca < 0) {
-                kpi_evolucao.className = "desce";
-            } else {
-                kpi_evolucao.className = "sobe";
-            }
-        }
 
         var ofensiva = contarOfensiva(tentativas);
         if (ofensiva.dias == 1) {
